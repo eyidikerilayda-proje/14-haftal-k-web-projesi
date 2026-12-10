@@ -7,7 +7,9 @@
   var sel = null;                    // oy ekranında seçili seçenek (kaydedilmez)
   var onlyFit = true;                // öneriler kişi sayısına göre süzülsün mü
   var tab = "setup";                 // açık sekme: setup, games, acts
-  var confirming = false;            // onay ekranı açık mı
+  var confirming = false;  
+   var queries = { games: "", acts: "" };         
+  
 
   function $(id) { return document.getElementById(id); }
   function show(id, on) { $(id).hidden = !on; }
@@ -92,8 +94,9 @@
     if (tab === "games") renderSuggestions("o", "games");
     if (tab === "acts") renderSuggestions("e", "acts");
   }
-  function renderSuggestions(type, prefix) {
+      function renderSuggestions(type, prefix) {
     var n = S.players.length;
+    var q = queries[prefix].trim().toLocaleLowerCase("tr");   // aranan kelime
     $(prefix + "-info").textContent = S.options.length ? "Seçeneklerin (" + S.options.length + "): " + S.options.join(", ") : "Henüz seçenek eklemedin.";
     $(prefix + "-sub").textContent = n >= 2 ? n + " kişiye uygun öneriler gösteriliyor." : "Katılımcı ekleyince liste kişi sayına göre daralır.";
     $(prefix + "-filter").textContent = onlyFit ? "Hepsini göster" : "Sadece uygun olanlar";
@@ -101,9 +104,13 @@
     var box = $(prefix + "-list");
     box.textContent = "";
     var list = GAMES.filter(function (g) {
-      return g.t === type && (!onlyFit || n < 2 || (n >= g.a && n <= g.b));
+      var fits = !onlyFit || n < 2 || (n >= g.a && n <= g.b);
+      var match = !q ||
+        g.n.toLocaleLowerCase("tr").indexOf(q) > -1 ||
+        g.d.toLocaleLowerCase("tr").indexOf(q) > -1;
+      return g.t === type && fits && match;
     });
-    if (!list.length) box.appendChild(el("p", "Bu kişi sayısına uygun öneri yok.", "hint"));
+    if (!list.length) box.appendChild(el("p", q ? "Aramana uygun öneri bulunamadı." : "Bu kişi sayısına uygun öneri yok.", "hint"));
     list.forEach(function (g) {
       var added = S.options.indexOf(g.n) > -1;
       var card = el("div", null, "game");
@@ -116,6 +123,7 @@
       card.appendChild(btn);
       box.appendChild(card);
     });
+  
   }
 
   /* ---------- Onay ekranı ---------- */
@@ -262,6 +270,19 @@
   $("reset-btn").addEventListener("click", function () {
     if (confirm("Oylama sıfırlansın mı?")) reset();
   });
-
+  /* ---------- Arama kutuları ---------- */
+  ["games", "acts"].forEach(function (p) {
+    var list = $(p + "-list");
+    var input = document.createElement("input");
+    input.type = "search";
+    input.className = "search-box";
+    input.placeholder = "Ara... (örn. Monopoly)";
+    input.setAttribute("aria-label", "Önerilerde ara");
+    list.parentNode.insertBefore(input, list);   // listenin hemen üstüne koy
+    input.addEventListener("input", function () {
+      queries[p] = input.value;
+      renderSuggestions(p === "games" ? "o" : "e", p);
+    });
+  });
   render();   // sayfa açılınca kayıtlı duruma göre ekranı çiz
 })();
