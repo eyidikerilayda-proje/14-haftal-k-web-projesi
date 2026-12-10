@@ -9,7 +9,7 @@
   var tab = "setup";                 // açık sekme: setup, games, acts
   var confirming = false;  
    var queries = { games: "", acts: "" };         
-  
+  var sorts = { games: "", acts: "" };
 
   function $(id) { return document.getElementById(id); }
   function show(id, on) { $(id).hidden = !on; }
@@ -110,6 +110,10 @@
         g.d.toLocaleLowerCase("tr").indexOf(q) > -1;
       return g.t === type && fits && match;
     });
+        if (sorts[prefix] === "az") list.sort(function (x, y) { return x.n.localeCompare(y.n, "tr"); });
+    if (sorts[prefix] === "za") list.sort(function (x, y) { return y.n.localeCompare(x.n, "tr"); });
+    if (sorts[prefix] === "kisi") list.sort(function (x, y) { return x.a - y.a; });
+
     if (!list.length) box.appendChild(el("p", q ? "Aramana uygun öneri bulunamadı." : "Bu kişi sayısına uygun öneri yok.", "hint"));
     list.forEach(function (g) {
       var added = S.options.indexOf(g.n) > -1;
@@ -281,6 +285,24 @@
     list.parentNode.insertBefore(input, list);   // listenin hemen üstüne koy
     input.addEventListener("input", function () {
       queries[p] = input.value;
+      renderSuggestions(p === "games" ? "o" : "e", p);
+    });
+  });
+    /* ---------- Sıralama menüsü ---------- */
+  ["games", "acts"].forEach(function (p) {
+    var list = $(p + "-list");
+    var menu = document.createElement("select");
+    menu.className = "sort-box";
+    menu.setAttribute("aria-label", "Sırala");
+    [["", "Sırala: Varsayılan"], ["az", "A → Z"], ["za", "Z → A"], ["kisi", "Kişi sayısı (azdan çoğa)"]].forEach(function (o) {
+      var op = document.createElement("option");
+      op.value = o[0];
+      op.textContent = o[1];
+      menu.appendChild(op);
+    });
+    list.parentNode.insertBefore(menu, list);
+    menu.addEventListener("change", function () {
+      sorts[p] = menu.value;
       renderSuggestions(p === "games" ? "o" : "e", p);
     });
   });
