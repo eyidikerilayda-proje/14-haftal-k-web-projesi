@@ -10,7 +10,28 @@
   var confirming = false;  
    var queries = { games: "", acts: "" };         
   var sorts = { games: "", acts: "" };
+  var favs = loadFavs();   // favori önerilerin adları
 
+  
+  
+  
+    /* ---------- Favoriler ---------- */
+  function loadFavs() {
+    try {
+      var f = JSON.parse(localStorage.getItem("neYapalim.favs"));
+      if (Array.isArray(f)) return f;
+    } catch (e) {}
+    return [];
+  }
+  function saveFavs() {
+    try { localStorage.setItem("neYapalim.favs", JSON.stringify(favs)); } catch (e) {}
+  }
+  function toggleFav(name) {
+    var i = favs.indexOf(name);
+    if (i > -1) favs.splice(i, 1); else favs.push(name);
+    saveFavs();
+  }
+  
   function $(id) { return document.getElementById(id); }
   function show(id, on) { $(id).hidden = !on; }
   function el(tag, text, cls) {
@@ -113,6 +134,9 @@
         if (sorts[prefix] === "az") list.sort(function (x, y) { return x.n.localeCompare(y.n, "tr"); });
     if (sorts[prefix] === "za") list.sort(function (x, y) { return y.n.localeCompare(x.n, "tr"); });
     if (sorts[prefix] === "kisi") list.sort(function (x, y) { return x.a - y.a; });
+        list.sort(function (x, y) {
+      return (favs.indexOf(y.n) > -1) - (favs.indexOf(x.n) > -1);
+    });
 
     if (!list.length) box.appendChild(el("p", q ? "Aramana uygun öneri bulunamadı." : "Bu kişi sayısına uygun öneri yok.", "hint"));
     list.forEach(function (g) {
@@ -121,6 +145,14 @@
       card.appendChild(el("b", g.n));
       card.appendChild(el("small", g.a === g.b ? g.a + " kişi" : g.a + "–" + g.b + " kişi"));
       card.appendChild(el("p", g.d));
+
+      var star = el("button", favs.indexOf(g.n) > -1 ? "★ Favori" : "☆ Favoriye ekle", "fav-btn");
+      star.addEventListener("click", function () {
+        toggleFav(g.n);
+        renderSuggestions(type, prefix);
+      });
+      card.appendChild(star);
+
       var btn = el("button", added ? "Eklendi" : "Seçeneklere ekle");
       btn.disabled = added;
       btn.addEventListener("click", function () { addItem("options", g.n); });

@@ -67,3 +67,6 @@ footer{color:var(--mute);font-size:.85rem;border-top:2px solid var(--line);paddi
   border-radius: 10px;
   background: #fff;
 }
+.fav-btn {
+  margin-left: 8px;
+}
