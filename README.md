@@ -65,3 +65,24 @@ Sonucu kopyalama / paylaşma butonu
 Geçmiş oylamalar
 Ana ekrana ekleme (PWA)
 Kura sonucunu yeniden çekme
+
+
+## Yeni özellikler
+
+- **Arama:** Oyun ve etkinlik önerilerinde yazdıkça anında filtreleme
+- **Sıralama:** A→Z, Z→A ve kişi sayısına göre sıralama
+- **Favori:** Önerilere yıldız koyma, favoriler listenin başında görünür ve localStorage'da saklanır
+
+## Git çalışma düzeni
+
+- `feature/arama`: arama özelliği (Issue #6)
+- `feature/filtre-siralama`: sıralama özelliği (Issue #7)
+- `feature/favori`: favori etkileşimi (Issue #8)
+- `docs/readme`: bu bölüm (Issue #9)
+
+Her özellik ayrı dalda geliştirildi, Pull Request ile `main`'e birleştirildi.
+
+## Gelecek çalışmalar
+
+- Kategori filtresi
+- Birden fazla cihazdan oylama (Firebase gibi bir çözümle)
