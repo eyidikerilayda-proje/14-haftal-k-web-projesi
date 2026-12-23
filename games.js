@@ -50,3 +50,25 @@ var GAMES=[
 ["e","Mangal",4,20,"Açık havada ızgara yapıp sohbet edin."],
 ["e","Müze gezisi",2,8,"Sakin ve farklı bir gün için kültürel gezi."]
 ].map(function(r){return{t:r[0],n:r[1],a:r[2],b:r[3],d:r[4]}});
+// Eğer admin panelinden (localStorage) kaydedilmiş veri varsa onları kullan
+(function () {
+    var kayitli = localStorage.getItem("neYapalimGames");
+    if (kayitli) {
+        try {
+            GAMES = JSON.parse(kayitli);
+        } catch (e) {}
+    } else {
+        // İlk açılışta mevcut listeyi ID ekleyerek localStorage'a kaydet
+        GAMES = GAMES.map(function (item, index) {
+            return {
+                id: index + 1,
+                t: item.t,
+                n: item.n,
+                a: item.a,
+                b: item.b,
+                d: item.d
+            };
+        });
+        localStorage.setItem("neYapalimGames", JSON.stringify(GAMES));
+    }
+})();
