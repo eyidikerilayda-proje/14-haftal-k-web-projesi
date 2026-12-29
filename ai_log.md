@@ -222,6 +222,19 @@ YAPAY ZEKA: Harika, kod artık GitHub’da. Ödevin ana kısmı tamam.
 
 
 
+
+## Final Ödevi: Yapay Zekâ Entegrasyonu (AI Asistan)
+
+- **Kullanılan Yapay Zekâ Aracı:** Gemini
+- **Eklenen Özellik:** Ne Yapalım? Akıllı Öneri Asistanı (AI Sohbet Kutusu)
+- **Yapılan İşlemler:**
+  - `index.html` dosyasına sağ alt köşede açılıp kapanabilen sohbet tabanlı **AI Asistan** arayüzü ve `ai.js` bağlantısı eklendi.
+  - `ai.js` dosyası oluşturularak kullanıcının doğal dilde yazdığı kişi sayısı, tür (oyun/etkinlik) ve ortam/anahtar kelime tercihlerini analiz eden akıllı öneri motoru geliştirildi.
+  - Asistanın, `games.js` ve `localStorage` içindeki güncel kayıtlarla dinamik çalışması sağlandı; admin panelinden eklenen yeni kayıtlar da önerilere otomatik olarak dahil edildi.
+  - Öneriler, neden seçildiklerini açıklayan gerekçelerle birlikte kullanıcıya sunuldu.
+- **Yapay Zekâdan Nasıl Yararlanıldı?**
+  - Akıllı öneri mantığının tasarlanması, doğal dil anahtar kelime/kişi sayısı eşleştirme algoritmasının yazılması, arayüzün mevcut projeye uyumlu şekilde stillendirilmesi ve canlı yayında (GitHub Pages) API anahtarı gerektirmeden sorunsuz çalışacak mimarinin kurulması süreçlerinde yapay zekâ desteği alındı.
+
 11 ARALIK ÖDEVİM
 
 Github hesabınızı vs code üzerinden bağlayınız ve aşağıdaki yeni istenen özellikleri ve değişiklikleri local de yaptıktan sonra GitHub a push ediniz.
@@ -2203,6 +2216,7 @@ GitHub'da depo sayfasını F5 ile yenile, Compare & pull request'e bas.
 Başlık: README güncellendi
 Açıklama: Yeni özellikler ve Git çalışma düzeni eklendi. Alt satıra: Closes #9
 Create pull request → Merge pull request → Confirm merge.
+
 
 
 

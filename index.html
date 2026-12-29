@@ -127,5 +127,19 @@
 
 <script src="games.js"></script>
 <script src="script.js"></script>
+<!-- Yapay Zeka Akilli Oneri Asistani -->
+  <button id="ai-fab" type="button" title="Yapay Zeka Asistani">AI Asistan</button>
+  <div id="ai-panel" hidden>
+    <div id="ai-header">
+      <span>Ne Yapalım? AI Asistan</span>
+      <button id="ai-close" type="button">×</button>
+    </div>
+    <div id="ai-messages"></div>
+    <form id="ai-form">
+      <input id="ai-input" type="text" placeholder="Örn: 4 kişiyiz, evde sessiz bir oyun..." autocomplete="off">
+      <button type="submit">Öner</button>
+    </form>
+  </div>
+  <script src="ai.js"></script>
 </body>
 </html>
